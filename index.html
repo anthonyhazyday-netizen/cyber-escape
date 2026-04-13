@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Escape</title>
+    <style>
+        body { background: #111; color: #0f0; font-family: monospace; padding: 50px; }
+        .btn { color: #0f0; cursor: pointer; text-decoration: underline; margin-right: 15px; }
+    </style>
+</head>
+<body>
+    <div id="game-text">You wake up in a dark room. There is a RED DOOR and a BLUE DOOR.</div>
+    <div id="options" style="margin-top: 20px;">
+        <span class="btn" onclick="choice('red')">Open Red Door</span>
+        <span class="btn" onclick="choice('blue')">Open Blue Door</span>
+    </div>
+
+    <script>
+        function choice(color) {
+            const text = document.getElementById('game-text');
+            const options = document.getElementById('options');
+            if (color === 'red') {
+                text.innerHTML = "It's a trap! The floor falls away. GAME OVER.";
+                options.innerHTML = "<span class='btn' onclick='location.reload()'>Try Again</span>";
+            } else {
+                text.innerHTML = "You found the exit! You are free. YOU WIN!";
+                options.innerHTML = "";
+            }
+        }
+    </script>
+</body>
+</html>
